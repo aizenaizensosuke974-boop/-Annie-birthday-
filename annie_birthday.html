@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b25"><title>A Little Universe for Annie ✨</title>
+<style>
+:root{--lav:#e8d8ff;--pink:#ffcae5;--gold:#ffe8a8;--glass:rgba(18,20,57,.72)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f8efff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 5%,#34316e 0,#17183f 38%,#080b22 78%);overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 40px,#d9caff,transparent),radial-gradient(1px 1px at 220px 130px,#fff,transparent),radial-gradient(2px 2px at 270px 210px,#fff,transparent);background-size:310px 260px;opacity:.8;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:translateY(8px)}}.moon{position:fixed;right:9%;top:7%;width:82px;height:82px;border-radius:50%;background:#fff0c9;box-shadow:0 0 25px #ffe9b8,0 0 75px #c9b8ff88;opacity:.9;z-index:0}
+main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:70px 0 45px;text-align:center}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#cfc4ff}.hero h1{font-size:clamp(44px,10vw,78px);font-weight:normal;line-height:1.02;margin:18px 0 10px;color:var(--lav);text-shadow:0 0 24px #bda7ff77}.hero p{font-size:18px;color:#e8dff8;line-height:1.6}.sparkle{color:var(--gold)}.panel{margin:28px auto 0;padding:26px 22px;max-width:590px;border:1px solid #b8a8ed55;border-radius:25px;background:var(--glass);backdrop-filter:blur(10px);box-shadow:0 15px 60px #0005}.cake{font-size:68px;display:block;filter:drop-shadow(0 0 16px #ffb8e888);animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}button{border:0;border-radius:999px;padding:13px 23px;margin:9px 5px;background:linear-gradient(110deg,#e5caff,#ffc9e5);color:#24183e;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 5px 22px #d7baff33}button:hover{transform:translateY(-2px)}.letter{display:none;text-align:left;margin-top:20px;padding:22px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff24;line-height:1.8;color:#f8edff;font-size:17px}.letter.show{display:block;animation:appear .7s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.letter h2{text-align:center;color:var(--pink);font-weight:normal}.small{font:12px Arial,sans-serif;color:#c9c1e6;margin-top:30px}.hearts{font-size:22px;letter-spacing:9px;color:#ffcce8}.pop{position:fixed;z-index:4;pointer-events:none;animation:fall 2.8s linear forwards;font-size:22px}@keyframes fall{to{transform:translateY(105vh) rotate(500deg);opacity:0}}
+</style></head>
+<body><div id="stars"></div><div class="moon"></div>
+<main>
+ <div class="hero"><div class="eyebrow">A tiny celebration across the miles</div><h1>Happy Birthday,<br>Annie <span class="sparkle">✦</span></h1><p>Tonight, the stars have a little something<br>to celebrate… <span class="sparkle">you!</span></p></div>
+ <section class="panel"><span class="cake">🎂</span><p>Make a wish, birthday star!</p><button id="wish">Tap for a little birthday magic ✨</button><div id="wishText" aria-live="polite"></div>
+ <div id="letter" class="letter"><h2>Dear Annie 💜</h2>
+ <p>Happiest birthday to youuu! 🥳🌙</p>
+ <p>I hope your day is packed with giggles, your favourite treats, lovely surprises, and absolutely zero boring moments. May your wishes find their way to you, your smile stay extra bright, and your year be full of happy little adventures.</p>
+ <p>Even though there's a whole lot of distance between us, I wanted to send you a tiny universe of birthday wishes. Consider this your official reminder that you are a star — so keep shining, birthday girl! ⭐</p>
+ <p>Now go enjoy your cake. And please save an imaginary slice for me. 🍰😄</p>
+ <p style="text-align:right;color:#ffd6eb">Have the loveliest birthday!<br>— From someone wishing you the best 💫</p></div>
+ </section>
+ <div class="hearts" style="margin-top:28px">☾　✦　♡　✦　☽</div><div class="small">MADE ESPECIALLY FOR ANNIE · WITH A LITTLE STARDUST</div>
+</main>
+<script>
+const btn=document.getElementById('wish'), letter=document.getElementById('letter'), wishText=document.getElementById('wishText');
+btn.addEventListener('click',()=>{letter.classList.add('show');wishText.textContent='✨ Wish granted: a whole galaxy of good things for you! ✨';btn.textContent='Birthday magic unlocked 💜';btn.disabled=true;const bits=['✨','⭐','💜','🌸','🎉','♡'];for(let i=0;i<34;i++){const el=document.createElement('span');el.className='pop';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+'vw';el.style.top='-30px';el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),3600)}});
+</script></body></html>
